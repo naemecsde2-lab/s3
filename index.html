@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AmberSoft Solutions</title>
+<style>
+/* ---------------- Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ---------------- Colors ---------------- */
+:root {
+  --primary: #f5ebe0; /* light nude-brown */
+  --secondary: #4b3621; /* dark brown */
+  --accent: #a67c52; /* warm brown accent */
+  --highlight: #d99a6c; /* lighter highlight */
+  --footer-bg: #3a2c1f; /* deep brown */
+}
+
+/* ---------------- Body ---------------- */
+body {
+  background: var(--primary);
+  color: var(--secondary);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* ---------------- Header ---------------- */
+header {
+  background: var(--secondary);
+  color: var(--primary);
+  padding: 20px 50px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  animation: fadeInDown 1s ease;
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+header nav ul li a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+header nav ul li a:hover {
+  color: var(--highlight);
+  transform: scale(1.1);
+}
+
+/* ---------------- Hero Section ---------------- */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 95vh;
+  background: linear-gradient(135deg, #d99a6c, #f5ebe0);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: var(--secondary);
+  margin-bottom: 20px;
+  animation: slideInLeft 1.2s ease forwards;
+}
+
+.hero p {
+  color: var(--secondary);
+  font-size: 1.2rem;
+  animation: slideInRight 1.5s ease forwards;
+}
+
+/* ---------------- Services Section ---------------- */
+.services {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.services h2 {
+  margin-bottom: 50px;
+  color: var(--secondary);
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--highlight));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Card container */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.service-card {
+  background: linear-gradient(135deg, #fff0e6, #f5ebe0);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.service-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.service-card img {
+  width: 70px;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: var(--secondary);
+  font-size: 0.95rem;
+}
+
+/* ---------------- Projects Section ---------------- */
+.projects {
+  background: #f5ebe0;
+  padding: 60px 30px;
+}
+
+.projects h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--secondary);
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+/* Grid for projects */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 35px;
+}
+
+.project-card {
+  background: #fff3e0;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.project-card:hover {
+  transform: scale(1.05);
+}
+
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.project-card .project-info {
+  padding: 20px;
+}
+
+.project-card .project-info h3 {
+  margin-bottom: 10px;
+}
+
+.project-card .project-info p {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* ---------------- Testimonials Section ---------------- */
+.testimonials {
+  background: linear-gradient(135deg, #d99a6c, #f5ebe0);
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.testimonials h2 {
+  color: var(--secondary);
+  margin-bottom: 50px;
+  font-size: 2.5rem;
+}
+
+.testimonial-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.testimonial-card {
+  background: #fff0e6;
+  border-radius: 25px;
+  padding: 25px;
+  max-width: 300px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+}
+
+.testimonial-card img {
+  width: 80px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.testimonial-card h3 {
+  margin-bottom: 10px;
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
+/* ---------------- Achievements / Stats Section ---------------- */
+.stats {
+  background: #f5ebe0;
+  padding: 60px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  text-align: center;
+}
+
+.stat-card {
+  flex: 1 1 180px;
+  background: #fff3e0;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+}
+
+.stat-card h3 {
+  font-size: 2rem;
+  color: var(--highlight);
+  margin-bottom: 10px;
+  animation: count 2s ease forwards;
+}
+
+.stat-card p {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+/* ---------------- Contact Section ---------------- */
+.contact {
+  background: #d99a6c;
+  padding: 60px 30px;
+  text-align: center;
+  color: #fff;
+}
+
+.contact h2 {
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact input, .contact textarea {
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+}
+
+.contact button {
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: var(--secondary);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact button:hover {
+  background: var(--highlight);
+}
+
+/* ---------------- Footer ---------------- */
+footer {
+  background: var(--footer-bg);
+  color: var(--primary);
+  padding: 50px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+footer .footer-section {
+  flex: 1 1 250px;
+  margin: 20px;
+}
+
+footer h3 {
+  margin-bottom: 15px;
+}
+
+footer p, footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+footer a:hover {
+  color: var(--highlight);
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes fadeInDown {
+  0% {opacity: 0; transform: translateY(-50px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideInLeft {
+  0% {opacity: 0; transform: translateX(-50px);}
+  100% {opacity: 1; transform: translateX(0);}
+}
+
+@keyframes slideInRight {
+  0% {opacity: 0; transform: translateX(50px);}
+  100% {opacity: 1; transform: translateX(0);}
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <nav>
+    <div class="logo">
+      <h2>AmberSoft Solutions</h2>
+    </div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section id="hero" class="hero">
+  <div>
+    <h1>Innovating the Future of Software</h1>
+    <p>AmberSoft Solutions delivers scalable web, mobile, and AI solutions with creativity and precision.</p>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="services">
+  <h2>Our Services</h2>
+  <div class="service-cards">
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/code.png"/>
+      <h3>Web Development</h3>
+      <p>Responsive, secure, and high-performing websites tailored for your business.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/mobile.png"/>
+      <h3>Mobile Apps</h3>
+      <p>Seamless Android and iOS applications to engage your customers.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/artificial-intelligence.png"/>
+      <h3>AI Solutions</h3>
+      <p>Machine learning, AI-driven analytics, and automation solutions.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/cloud.png"/>
+      <h3>Cloud Services</h3>
+      <p>Scalable and secure cloud deployment with continuous monitoring.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="projects">
+  <h2>Our Projects</h2>
+  <div class="project-grid">
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1581091012184-d2e09c4329ff" alt="Project">
+      <div class="project-info">
+        <h3>E-commerce Platform</h3>
+        <p>Full-featured online store with AI recommendation engine.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1581093588401-7f59f32c85f8" alt="Project">
+      <div class="project-info">
+        <h3>Healthcare App</h3>
+        <p>Patient management system integrated with AI diagnostics.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1581090700227-bc2a3c638231" alt="Project">
+      <div class="project-info">
+        <h3>Cloud ERP Solution</h3>
+        <p>Enterprise resource planning with scalable cloud architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="testimonials">
+  <h2>What Clients Say</h2>
+  <div class="testimonial-cards">
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Client">
+      <h3>Anna Lee</h3>
+      <p>"AmberSoft delivered our project ahead of schedule with excellent quality."</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client">
+      <h3>Robert King</h3>
+      <p>"Professional team, innovative solutions, highly recommended."</p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section id="stats" class="stats">
+  <div class="stat-card">
+    <h3>120+</h3>
+    <p>Projects Completed</p>
+  </div>
+  <div class="stat-card">
+    <h3>50+</h3>
+    <p>Expert Developers</p>
+  </div>
+  <div class="stat-card">
+    <h3>30+</h3>
+    <p>Global Clients</p>
+  </div>
+  <div class="stat-card">
+    <h3>15+</h3>
+    <p>Awards & Recognitions</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Company Name / Your Name" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Your Message / Requirement" rows="5" required></textarea>
+    <button type="submit">Send Inquiry</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-section">
+    <h3>AmberSoft Solutions</h3>
+    <p>Delivering innovative software solutions for businesses worldwide.</p>
+  </div>
+  <div class="footer-section">
+    <h3>Quick Links</h3>
+    <p><a href="#hero">Home</a></p>
+    <p><a href="#services">Services</a></p>
+    <p><a href="#projects">Projects</a></p>
+    <p><a href="#testimonials">Testimonials</a></p>
+    <p><a href="#stats">Stats</a></p>
+    <p><a href="#contact">Contact</a></p>
+  </div>
+  <div class="footer-section">
+    <h3>Contact</h3>
+    <p>Email: contact@ambersoft.com</p>
+    <p>Phone: +91 9876543210</p>
+    <p>Address: 123 Innovation Park, Tech City</p>
+  </div>
+</footer>
+
+</body>
+</html>
